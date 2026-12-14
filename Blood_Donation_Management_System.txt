@@ -1,0 +1,42 @@
+@startuml
+title Blood Donation Management System
+
+actor Donor
+participant "Donation Unit" as Donation
+participant "Testing Unit" as Testing
+participant "Processing Office" as Processing
+participant "Distribution Office" as Distribution
+
+Donor -> Donation: 1. Donate Blood
+activate Donation
+
+Donation -> Testing: 2. Send Blood Unit
+activate Testing
+
+Testing -> Testing: 3. Test Blood Type
+Testing -> Testing: 4. Test for Potential Viral Agents
+
+Testing -> Processing: 5. Send Blood Donation\nand Test Result
+activate Processing
+deactivate Testing
+
+alt Tests are OK
+
+    Processing -> Processing: 6. Fill Form for Tested Blood Unit
+
+    Processing -> Distribution: 7. Send Blood Unit and Form
+    activate Distribution
+
+    Distribution --> Processing: Blood Unit Received
+    deactivate Distribution
+
+else Tests Indicate Contamination
+
+    Processing -> Processing: 8. Destroy Blood Unit
+
+end
+
+deactivate Processing
+deactivate Donation
+
+@enduml
