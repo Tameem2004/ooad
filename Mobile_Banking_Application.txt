@@ -1,0 +1,109 @@
+@startuml
+title Mobile Banking Application
+
+actor User
+participant "Mobile Banking Application" as App
+participant "Banking System" as Bank
+participant "User Account" as Account
+
+== 1. Perform Banking Transaction ==
+
+User -> App: Initiate Transaction\n(Fund Transfer / Bill Payment)
+activate App
+
+App -> Bank: Send Transaction Request\n(Transaction Details)
+activate Bank
+
+Bank -> Account: Process Transaction\n(Debit/Credit)
+activate Account
+
+Account --> Bank: Transaction Result
+deactivate Account
+
+Bank --> App: Transaction Confirmation
+deactivate Bank
+
+App --> User: Display Transaction Result
+deactivate App
+
+== 2. Access Account Information ==
+
+User -> App: Request Account Information
+activate App
+
+App -> Bank: Request Account Details
+activate Bank
+
+Bank -> Account: Retrieve Account Information
+activate Account
+
+Account --> Bank: Account Information
+deactivate Account
+
+Bank --> App: Account Information
+deactivate Bank
+
+App --> User: Display Account Information
+deactivate App
+
+== 3. Deposit Check via Mobile Device ==
+
+User -> App: Upload Check Image\nand Submit Deposit
+activate App
+
+App -> Bank: Send Check Image\nand Deposit Request
+activate Bank
+
+Bank -> Account: Process Check Deposit
+activate Account
+
+Account --> Bank: Deposit Result
+deactivate Account
+
+Bank --> App: Deposit Confirmation
+deactivate Bank
+
+App --> User: Display Deposit Confirmation
+deactivate App
+
+== 4. View Special Offers and Promotions ==
+
+User -> App: Request Special Offers / Promotions
+activate App
+
+App -> Bank: Request Offers and Promotions
+activate Bank
+
+Bank -> Account: Fetch Offers and Promotions List
+activate Account
+
+Account --> Bank: Offers and Promotions List
+deactivate Account
+
+Bank --> App: Offers and Promotions List
+deactivate Bank
+
+App --> User: Display Offers and Promotions
+deactivate App
+
+== 5. Manage Account Alerts ==
+
+User -> App: Set or Update Account Alerts\n(Low Balance / Transaction Alert)
+activate App
+
+App -> Bank: Send Alert Settings
+activate Bank
+
+Bank -> Account: Update Alert Preferences
+activate Account
+
+Account --> Bank: Update Result
+deactivate Account
+
+Bank --> App: Update Confirmation
+deactivate Bank
+
+App --> User: Display Confirmation
+deactivate App
+
+@enduml
