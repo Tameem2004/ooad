@@ -1,0 +1,69 @@
+START
+
+CLASS Merchant
+    submit_transaction()
+    receive_confirmation()
+END CLASS
+
+CLASS PaymentGateway
+    receive_transaction()
+    send_authorization_request()
+    process_bank_response()
+    transfer_funds()
+END CLASS
+
+CLASS IssuingBank
+    validate_card_details()
+    check_available_funds()
+    authorize_transaction()
+END CLASS
+
+CLASS MerchantBank
+    receive_funds()
+    process_fund_transfer()
+END CLASS
+
+CLASS CreditCardProcessingSystem
+    process_payment()
+
+        CALL submit_transaction()
+        CALL receive_transaction()
+        CALL send_authorization_request()
+
+        CALL validate_card_details()
+        CALL check_available_funds()
+
+        IF card is valid AND funds are sufficient THEN
+
+            CALL authorize_transaction()
+            DISPLAY "Transaction Approved"
+
+            CALL transfer_funds()
+            CALL receive_funds()
+            CALL process_fund_transfer()
+
+            IF fund transfer is successful THEN
+                DISPLAY "Fund Transfer Successful"
+                CALL receive_confirmation()
+                DISPLAY "Payment Confirmation"
+            ELSE
+                DISPLAY "Fund Transfer Failed"
+            END IF
+
+        ELSE
+            DISPLAY "Transaction Rejected"
+            DISPLAY "Authorization Failed"
+        END IF
+
+    END
+END CLASS
+
+CREATE merchant
+CREATE payment_gateway
+CREATE issuing_bank
+CREATE merchant_bank
+CREATE credit_card_system
+
+CALL credit_card_system.process_payment()
+
+STOP
