@@ -1,0 +1,52 @@
+@startuml
+title E-Commerce Book Purchasing System
+
+actor Customer
+participant "E-Commerce System\n(Amazon)" as Ecommerce
+participant Bank
+participant "Order Department" as Order
+participant "Shipping Service" as Shipping
+
+Customer -> Ecommerce: 1. Select Book
+activate Ecommerce
+
+Customer -> Ecommerce: 2. Provide Credit Card Information
+
+Ecommerce -> Bank: 3. Request Authorization\n(Card Details, Amount)
+activate Bank
+
+Bank --> Ecommerce: 4. Authorization Result
+deactivate Bank
+
+alt Authorization Approved
+
+    Ecommerce --> Customer: 5. Confirm Sale
+
+    Ecommerce -> Order: 6. Send Order Details
+    activate Order
+
+    loop When Book Becomes Available
+        Order -> Shipping: 7. Ship Book
+        activate Shipping
+
+        Shipping --> Customer: 8. Deliver Book
+        deactivate Shipping
+    end
+
+    deactivate Order
+
+    Ecommerce -> Bank: 9. Charge Credit Card\n(Amount)
+    activate Bank
+
+    Bank --> Ecommerce: 10. Charge Result
+    deactivate Bank
+
+else Authorization Rejected
+
+    Ecommerce --> Customer: 5. Show Failure Message
+
+end
+
+deactivate Ecommerce
+
+@enduml
